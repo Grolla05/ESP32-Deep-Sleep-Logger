@@ -309,7 +309,7 @@ void telaManutencao() {
   display.printf("LDR %4umV %3u%%\n", ldrAoVivo, mvParaPercentual(ldrAoVivo, FUNDO_ESCALA_MV));
   display.printf("POT %4umV %3u%%\n", potAoVivo, mvParaPercentual(potAoVivo, FUNDO_ESCALA_MV));
   display.printf("Lote %u  HTTP %d\n", loteTamanho(lote), envio.ultimoHttp);
-  display.println("toque=envia longo=dorme");
+  display.println("toque:envia 2s:dorme");  // <= 21 colunas
   display.display();
 }
 
