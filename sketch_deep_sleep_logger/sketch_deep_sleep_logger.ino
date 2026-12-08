@@ -315,7 +315,9 @@ void telaManutencao() {
 
 // ---------- Dormir ----------
 
-[[noreturn]] void dormir() {
+// Não retorna: esp_deep_sleep_start() desliga o chip. (Sem [[noreturn]]: o
+// gerador de protótipos do Arduino declararia a função sem o atributo.)
+void dormir() {
   // Com o botão ainda apertado, o ext0 (nível baixo) acordaria na hora.
   uint32_t t0 = millis();
   while (digitalRead(PIN_BOTAO) == LOW && millis() - t0 < 5000) delay(10);
@@ -442,11 +444,13 @@ void setup() {
     case ModoBoot::Resumo:
       mostrarResumo();
       dormir();
+      break;
     case ModoBoot::Ciclo:
     default:
       setCpuFrequencyMhz(80);  // leitura não precisa de 240 MHz
       cicloDeLeitura();
       dormir();
+      break;
   }
 }
 
