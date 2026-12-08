@@ -68,7 +68,7 @@ Por que esses pinos:
 
 O arquivo `Esquemático/deep_sleep_logger.asc` abre no **LTspice** e traz o circuito dividido em módulos (alimentação, botão, ESP32, OLED, sensores e uma nota de consumo), ligados por rótulos de rede (`BTN`, `LDR`, `POT`, `SVCC`, `SDA`, `SCL`, `V33`: mesmo nome = mesmo fio), com a legenda "COMO MONTAR" na própria folha.
 
-O ESP32, a OLED e o botão são símbolos próprios (`ESP32_LOGGER.asy`, `OLED_I2C.asy`, `BTN.asy`) com modelos simplificados em `modelos_simulacao.lib`; **mantenha todos na mesma pasta**. A simulação (`.op` com `.step param Rldr list 1k 10k 100k 1Meg`) mostra a tensão que chega no GPIO34 do claro ao escuro: de ~3,0 V a ~0,03 V.
+O ESP32, a OLED e o botão são símbolos próprios (`ESP32_LOGGER.asy`, `OLED_I2C.asy`, `BTN.asy`) com modelos simplificados em `modelos_simulacao.lib`; **mantenha todos na mesma pasta**. A simulação (`.op` com `.step param Rldr list 1k 10k 100k 1Meg`) mostra a tensão que chega no GPIO34 do claro ao escuro: de ~3,0 V a ~0,03 V (as `.meas` `vldr` e `vpot` aparecem no log de erros, `Ctrl+L`). O esquema foi validado em batch no LTspice 26 (`.op` convergiu nos 4 passos; V(ldr) = 2,98 V com o LDR em 1 kΩ e V(pot) = 1,64 V).
 
 Fotos e capturas da montagem vão em `circuit_images/`.
 
