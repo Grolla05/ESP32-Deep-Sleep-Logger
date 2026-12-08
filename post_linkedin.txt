@@ -1,0 +1,23 @@
+Fiz um ESP32 que passa 99,8% do tempo dormindo. 🔋
+
+O projeto: um data logger de luminosidade (LDR) e potenciômetro feito para rodar em bateria. Ele acorda a cada 5 minutos, lê os sensores, guarda a leitura na memória RTC e volta a dormir em poucos milissegundos. Só a cada 30 minutos liga o Wi-Fi e manda tudo de uma vez para uma planilha do Google.
+
+O que tem no projeto:
+• Deep sleep com wake por timer e por botão (ext0)
+• Lote circular de leituras em RTC_DATA_ATTR, que sobrevive ao sono, com política de overflow
+• Wi-Fi em menos de 1 s: BSSID e canal salvos na RTC + IP fixo opcional
+• Envio em lote por HTTP POST com JSON (Google Apps Script ou qualquer webhook) e backoff exponencial quando o servidor cai
+• OLED que só liga quando você aperta o botão, e modo manutenção (botão segurado no boot) para OTA
+• Lógica separada do hardware, com 78 testes automatizados (Unity)
+• CI no GitHub Actions: roda os testes e compila o firmware para ESP32 a cada push
+• Esquemático no LTspice e documentação no GitHub
+
+A maior lição: o chip dorme com ~10 µA, mas a placa DevKit inteira gasta uns 8 mA dormindo por causa do LED de power e do regulador. Fazendo as contas, isso é a diferença entre ~10 dias e mais de um ano numa bateria de 2000 mAh. E mandar em lote em vez de a cada leitura rende cerca de 5 vezes mais autonomia.
+
+Outro detalhe que muda a cabeça: no deep sleep o setup() roda a cada wake e o loop() nunca executa.
+
+Código, esquemático e contas de consumo no GitHub: https://github.com/Grolla05/ESP32-Deep-Sleep-Logger
+
+[adicionar foto da montagem e a medição de consumo com o multímetro]
+
+#ESP32 #Arduino #IoT #Embedded #LowPower #DeepSleep #EngenhariaDeControleEAutomação #Maker #Portfólio

@@ -1,0 +1,30 @@
+* Modelos simplificados, usados somente na simulacao do LTspice.
+* Nao representam o hardware real: servem para o esquema "fechar" e simular.
+
+* ESP32 DevKit do data logger.
+* VIN -> 3V3 pelo regulador da placa; ADC (GPIO34/35) em alta impedancia;
+* GPIO26 (SVCC) modelado em nivel alto, como fica durante a leitura
+* (fonte de 3,3 V com ~30 ohm de resistencia de saida do pino).
+.subckt ESP32_LOGGER BTN SDA SCL VIN V33 GNDP LDR POT SVCC
+R_VIN VIN GNDP 250
+V_REG V33 GNDP 3.3
+R_BTN V33 BTN 45k
+R_SDA SDA GNDP 100Meg
+R_SCL SCL GNDP 100Meg
+R_ADC1 LDR GNDP 100Meg
+R_ADC2 POT GNDP 100Meg
+V_GPIO SVCCI GNDP 3.3
+R_GPIO SVCCI SVCC 30
+.ends ESP32_LOGGER
+
+* OLED SSD1306 I2C (o modulo traz pull-ups de SDA/SCL)
+.subckt OLED_I2C SDA SCL VCC GNDP
+R_VCC VCC GNDP 5k
+R_SDA VCC SDA 10k
+R_SCL VCC SCL 10k
+.ends OLED_I2C
+
+* Botao normalmente aberto
+.subckt BTN P1 P2
+R1 P1 P2 1G
+.ends BTN
