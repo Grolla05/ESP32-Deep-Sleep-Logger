@@ -149,7 +149,7 @@ def ler_asc(caminho):
                 atual["sym"] = Simbolo(ler_asy(t[1], pasta))
                 simbolos.append(atual)
             elif k == "WINDOW" and atual is not None:
-                atual["janelas"][int(t[1])] = (int(t[2]), int(t[3]), int(t[5]) if len(t) > 5 and t[5].isdigit() else 2)
+                atual["janelas"][int(t[1])] = (int(t[2]), int(t[3]), int(t[5]) if len(t) > 5 and t[5].isdigit() else 2, len(t) > 4 and t[4] == "Invisible")
             elif k == "SYMATTR" and atual is not None:
                 if t[1] == "InstName":
                     atual["inst"] = " ".join(t[2:])
@@ -257,8 +257,9 @@ def checar(fios, flags, simbolos, textos_px):
 
 # --------------------------------------------------------------------------- desenho
 def fonte(tam):
-    for nome in ("DejaVuSans.ttf", "arial.ttf", "C:/Windows/Fonts/arial.ttf",
-                 "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"):
+    # O LTspice desenha texto em negrito largo: usar fonte bold para medir sobreposição igual.
+    for nome in ("arialbd.ttf", "C:/Windows/Fonts/arialbd.ttf", "DejaVuSans-Bold.ttf",
+                 "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "arial.ttf"):
         try:
             return ImageFont.truetype(nome, tam)
         except OSError:
@@ -292,7 +293,7 @@ def renderizar(caminho, saida, escala):
     fontes = {}
 
     def fnt_lt(tam):
-        px = max(8, int(TAM_LT.get(tam, 24) * escala * 0.85))
+        px = max(8, int(TAM_LT.get(tam, 24) * escala * 1.0))
         if px not in fontes:
             fontes[px] = fonte(px)
         return fontes[px]
@@ -357,7 +358,10 @@ def renderizar(caminho, saida, escala):
             if not val:
                 continue
             jan = s["janelas"].get(idx) or sym.janelas.get(idx) or (24, -24 if idx == 0 else 8, 2)
-            jx, jy, tam = (list(jan) + [2])[:3]
+            jan = list(jan) + [2, False]
+            jx, jy, tam, invisivel = jan[0], jan[1], jan[2], jan[3]
+            if invisivel:
+                continue
             q = transformar(jx, jy, R) if idx not in s["janelas"] else (jx, jy)
             texto(X + q[0], Y + q[1], val, tam=tam)
 
